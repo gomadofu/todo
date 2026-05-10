@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="header__title">TODO</h1>
+      <div class="header__stats">
+        <span class="stat" id="stat-total">全 0 件</span>
+        <span class="stat stat--active" id="stat-active">未完了 0</span>
+        <span class="stat stat--done" id="stat-done">完了 0</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="add-section">
+        <button class="btn btn--add-toggle" id="toggle-form">
+          <span class="btn__icon">+</span>
+          タスクを追加
+        </button>
+        <form class="form" id="todo-form" hidden>
+          <div class="form__row">
+            <input
+              type="text"
+              class="input"
+              id="input-title"
+              placeholder="タスク名を入力"
+              required
+              maxlength="200"
+              autocomplete="off"
+            >
+          </div>
+          <div class="form__row form__row--multi">
+            <div class="form__field">
+              <label class="label" for="input-category">カテゴリ</label>
+              <input
+                type="text"
+                class="input"
+                id="input-category"
+                list="category-list"
+                placeholder="例: 仕事"
+                autocomplete="off"
+              >
+              <datalist id="category-list">
+                <option value="仕事">
+                <option value="個人">
+                <option value="買い物">
+                <option value="学習">
+                <option value="その他">
+              </datalist>
+            </div>
+            <div class="form__field">
+              <label class="label" for="input-due">期限日</label>
+              <input type="date" class="input" id="input-due">
+            </div>
+            <div class="form__field">
+              <label class="label" for="input-priority">優先度</label>
+              <select class="select" id="input-priority">
+                <option value="high">高</option>
+                <option value="medium" selected>中</option>
+                <option value="low">低</option>
+              </select>
+            </div>
+          </div>
+          <div class="form__actions">
+            <button type="button" class="btn btn--ghost" id="cancel-form">キャンセル</button>
+            <button type="submit" class="btn btn--primary">追加する</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="filters">
+        <div class="filters__group filters__group--status">
+          <button class="filter-btn active" data-filter="status" data-value="all">すべて</button>
+          <button class="filter-btn" data-filter="status" data-value="active">未完了</button>
+          <button class="filter-btn" data-filter="status" data-value="completed">完了</button>
+        </div>
+        <div class="filters__group filters__group--right">
+          <select class="select select--sm" id="filter-category">
+            <option value="all">全カテゴリ</option>
+          </select>
+          <select class="select select--sm" id="filter-priority">
+            <option value="all">全優先度</option>
+            <option value="high">高</option>
+            <option value="medium">中</option>
+            <option value="low">低</option>
+          </select>
+          <select class="select select--sm" id="sort-by">
+            <option value="createdAt">作成日順</option>
+            <option value="dueDate">期限日順</option>
+            <option value="priority">優先度順</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="todo-list" id="todo-list"></section>
+
+      <div class="empty" id="empty-state" hidden>
+        <div class="empty__icon">✓</div>
+        <p class="empty__text">タスクはありません</p>
+        <p class="empty__sub">「タスクを追加」ボタンから追加できます</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
